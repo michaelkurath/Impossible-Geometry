@@ -62,11 +62,27 @@ Four square-section beams form a sparse crossed frame. The ascending and descend
 
 Concept reference: Eric Weisstein / Margherita Barile, *Impossible Joinery*, MathWorld, describing four-bar constructions and citing T. H. O'Beirne: https://mathworld.wolfram.com/ImpossibleJoinery.html .
 
-## Block Triangle
+## Impossible Block Triangle
 
-Nine separately drawn cubes form a triangular outline. This configuration does **not** contain a proven depth contradiction: nine normally projected cubes could be placed this way in space. It is retained as a geometric study, not classified as an impossible solid. Cube faces and centres are derived from an exact 60-degree lattice, with equal cube sizes and regular gaps along each flight. White tops, hatched left faces and black right faces retain the collection's visual language. Output: `assets/artwork/block-triangle.svg`.
+The old Block Triangle was a spatially possible arrangement with gaps.
+This plate replaces it in the same slot, preserving the saved
+`block-triangle` setting. The nine equal cubes now meet face to face.
+Following one side advances along +X; following the next advances along
++Y; following the third advances along +Z. In isometric projection these
+three vectors sum to zero. In three dimensions the accumulated displacement
+is `(3,3,3)` cube lengths, not zero. The drawing looks locally joined
+at each corner, but the same chain cannot close in three dimensions.
 
-Concept reference: Cameron Browne, *Impossible Fractals*, section 6, Figure 9, discusses the subcube form of the tribar and its relationship to Reutersvaerd's early impossible figures: https://im-possible.info/english/articles/cameron-browne-2007/6-cubes.html . This is a newly constructed geometric diagram, not a reproduction of an artist's illustration.
+The generator clips each face and its original edges against the next
+two projected cubes, so the depth ordering continues across the ninth
+to the first cube without shared clip IDs or invented interior outlines.
+It tests that only nearby silhouettes overlap. White, hatching and black
+remain distinct; on a colour Frame the hatched face becomes solid blue.
+
+Construction reference: Cameron Browne, *Impossible Fractals*, section 6,
+Figure 9, https://im-possible.info/english/articles/cameron-browne-2007/6-cubes.html .
+The projection and per-face clipping are independently constructed; no
+reference image is embedded. Output: `assets/artwork/block-triangle.svg`.
 
 ## Impossible Hexnut
 

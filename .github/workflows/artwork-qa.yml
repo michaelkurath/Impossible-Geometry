@@ -29,10 +29,14 @@ jobs:
         run: npm run check:art
       - name: Unit tests
         run: npm test
-      - name: Render all OG and TRMNL X variants
+      - name: Render all OG, X and Frame variants
         run: npm run render
       - name: Verify complete screenshot matrix
         run: npm run check:previews
+      - name: Verify Frame monochrome override
+        run: |
+          FRAME_FINISH=mono ARTWORK_ID=block-triangle DEVICE_PROFILE=frame NO_SCREENSHOTS=1 PREVIEW_DIR=.cache/frame-mono npm run render
+          FRAME_FINISH=mono ARTWORK_ID=penrose-triangle DEVICE_PROFILE=frame-portrait NO_SCREENSHOTS=1 PREVIEW_DIR=.cache/frame-portrait-mono npm run render
       - name: Upload render report and sample previews
         if: always()
         uses: actions/upload-artifact@v4
@@ -43,5 +47,7 @@ jobs:
             previews/og-full-*.png
             previews/og-quadrant-*.png
             previews/x-portrait-full-*.png
+            previews/frame-full-*.png
+            previews/frame-portrait-full-*.png
           if-no-files-found: warn
           retention-days: 14

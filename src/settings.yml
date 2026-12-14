@@ -36,7 +36,7 @@ custom_fields:
   name: About Impossible Geometry
   field_type: author_bio
   category: art
-  description: Thirteen geometric illusions with bold black, white and hatched faces. Embedded vector artwork; no external API or image hosting required.
+  description: Thirteen geometric illusions with bold linework on monochrome and a spot-ink edition for TRMNL Frame. Embedded vector artwork; no external API or image hosting required.
 - keyname: rotation
   name: Artwork rotation
   field_type: select
@@ -61,7 +61,7 @@ custom_fields:
   - Impossible Colonnade: impossible-colonnade
   - Penrose Staircase: penrose-staircase
   - Impossible Joinery: impossible-joinery
-  - Block Triangle: block-triangle
+  - Impossible Block Triangle: block-triangle
   - Impossible Hexnut: impossible-hexnut
   default: penrose-triangle
   optional: true
@@ -80,6 +80,15 @@ custom_fields:
   - 'No': 'no'
   default: 'no'
   description: Adds a short caption in full and half-vertical layouts.
+- keyname: frame_finish
+  name: Frame finish
+  field_type: select
+  options:
+  - Spot ink: ink
+  - Black and white: mono
+  default: ink
+  optional: true
+  description: Spot ink is used only on colour-capable TRMNL Frame views. Other devices keep the black-and-white artwork.
 - keyname: language
   name: Language
   field_type: select

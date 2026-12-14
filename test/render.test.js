@@ -58,12 +58,34 @@ test('invalid artwork and missing transform output retain visible fallback',asyn
  assert.match(html,/Penrose Triangle/); assert.match(html,/<svg /);
 });
 
-test('block triangle is not misrepresented as an impossible solid',()=>{
- const blocks=CATALOGUE.find(x=>x.id==='block-triangle');
- assert.ok(blocks);
- assert.equal(blocks.kind,'geometric pattern');
- assert.match(blocks.note,/possible in space/);
- assert.match(blocks.note_de,/räumlich möglich/);
+test('block triangle has exact local contacts, with overlap only at neighboring cubes',()=>{
+ const {blockSteps,blockGeometry,minusConvex,signedArea}=require('../scripts/build-art.cjs');
+ const figure=CATALOGUE.find(x=>x.id==='block-triangle');
+ assert.equal(figure.kind,'impossible object');
+ assert.equal(figure.title,'Impossible Block Triangle');
+ const {cubes,end}=blockGeometry();
+ assert.equal(cubes.length,9);
+ assert.ok(end.every(x=>Math.abs(x)<1e-8));
+ assert.ok(blockSteps.every(([x,y])=>Math.abs(Math.hypot(x,y)-Math.hypot(...blockSteps[0]))<1e-8));
+ for(const [i,c] of cubes.entries()){
+  const area=signedArea(c.hull);
+  assert.ok(area>0);
+  for(const [j,{hull}] of cubes.entries()){
+   if(i===j)continue;
+   const overlap=area-minusConvex(c.hull,hull).reduce((sum,p)=>sum+Math.abs(signedArea(p)),0);
+   const distance=(j-i+9)%9;
+   if(distance===1||distance===8)assert.ok(overlap>area/4);
+   if(distance>=3&&distance<=6)assert.ok(overlap<1e-5,'nonlocal overlap');
+  }
+ }
+});
+test('Frame ink has an explicit monochrome override',async()=>{
+ const layout=fs.readFileSync('src/full.liquid','utf8');
+ const render=opts=>new Liquid().parseAndRender(shared+layout,inputFor(opts));
+ assert.match(await render({}),/class="ig-art ig-art--ink-red"/);
+ assert.match(await render({frame_finish:' MONO '}),/class="ig-art"/);
+ assert.doesNotMatch(await render({frame_finish:' MONO '}),/class="ig-art ig-art--ink-/);
+ assert.match(await render({}),/01 \/ 13/);
 });
 
 test('cube contours are simple closed faces with no zero-length edges',()=>{
