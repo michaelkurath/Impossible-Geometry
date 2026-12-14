@@ -33,13 +33,13 @@ function hatch(polygon, pitch=16, direction=1) {
 }
 function triangle(label='Penrose triangle') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 600 530" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${label}">\n`
-    +faces.map(f=>`<polygon points="${points(f.points)}" fill="${f.fill}"/>`).join('\n')
-    +`\n<path d="${hatch(faces[1].points)}" fill="none" stroke="#000" stroke-width="2.5"/>\n`
+    +faces.map((f,i)=>`<polygon${i===1?' class="ig-plane"':''} points="${points(f.points)}" fill="${f.fill}"/>`).join('\n')
+    +`\n<path class="ig-hatch" d="${hatch(faces[1].points)}" fill="none" stroke="#000" stroke-width="2.5"/>\n`
     +faces.map(f=>`<polygon points="${points(f.points)}" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`).join('\n')+'\n</svg>\n';
 }
 const catalogue=JSON.parse(fs.readFileSync(path.join(root,'data/artworks.json'),'utf8'));
 function wrap(body,label,viewBox='0 0 600 540') {return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${label}">${body}</svg>\n`;}
-function polygon(p,fill) {return `<polygon points="${points(p)}" fill="${fill}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;}
+function polygon(p,fill,klass='') {return `<polygon${klass?' class="'+klass+'"':''} points="${points(p)}" fill="${fill}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;}
 // Artwork coordinates are kept in a small, display-independent plane.
 const cubeRegions={
   front:[
@@ -96,7 +96,7 @@ function impossibleCube(label) {
   // lower bridge meet only at a point, as do two small upper-lip patches.
   // Slightly wider hatch spacing improves readability on 1-bit e-paper.
   const face=(p,color)=>cubeContours(p).map(q=>`<polygon points="${points(q)}" fill="${color}" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/>`).join('');
-  const shaded=p=>cubeContours(p).map(q=>`<polygon points="${points(q)}" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="${hatch(q,7)}" fill="none" stroke="#000" stroke-width="0.8"/>`).join('');
+  const shaded=p=>cubeContours(p).map(q=>`<polygon class="ig-plane" points="${points(q)}" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path class="ig-hatch" d="${hatch(q,7)}" fill="none" stroke="#000" stroke-width="0.8"/>`).join('');
   const [front,hole,...islands]=cubeRegions.front;
   let body=shaded(front)+face(hole,'#fff');
   body+=islands.map(shaded).join('');
@@ -107,7 +107,7 @@ function impossibleCube(label) {
 
 function trident(label) {
   // Public-domain Poiuyt construction by AnonMoos, simplified and reoriented.
-  const ends=[60,140,220].map(y=>`<ellipse transform="translate(34 ${y}) rotate(66.219865)" rx="21.28008" ry="11.3" fill="#000"/>`).join('');
+  const ends=[60,140,220].map(y=>`<ellipse class="ig-ink-fill" transform="translate(34 ${y}) rotate(66.219865)" rx="21.28008" ry="11.3" fill="#000"/>`).join('');
   const body=`<g transform="translate(45 95) rotate(-12 260 140)" stroke="#000" stroke-width="4" stroke-linejoin="round">${ends}<path d="M440 200V120H420V160Z" fill="#000"/><path fill="none" d="M40 240H500V80L480 40H28 M28 200H440V120H28 M440 200L420 160V120 M500 80H40 M420 160H40"/></g>`;
   return wrap(body,label,'20 35 565 360');
 }
@@ -119,7 +119,7 @@ function cubes(label) {
     const c=[x,y],top=[x,y-r],ne=[x+a,y-r/2],se=[x+a,y+r/2],bottom=[x,y+r],sw=[x-a,y+r/2],nw=[x-a,y-r/2];
     body+=polygon([c,nw,top,ne],'#fff');
     const shaded=[c,nw,sw,bottom];
-    body+=polygon(shaded,'#fff')+`<path d="${hatch(shaded,14)}" stroke="#000" stroke-width="2.3" fill="none"/>`;
+    body+=polygon(shaded,'#fff','ig-plane')+`<path class="ig-hatch" d="${hatch(shaded,14)}" stroke="#000" stroke-width="2.3" fill="none"/>`;
     body+=polygon([c,ne,se,bottom],'#000');
   }
   return wrap(body,label,'75 50 450 440');
@@ -128,7 +128,7 @@ function kanizsaTriangle(label) {
   const pacman=(cx,cy,direction,r=90)=>{
     const start=(direction+30)*Math.PI/180,end=(direction-30)*Math.PI/180;
     const at=a=>[n(cx+r*Math.cos(a)),n(cy+r*Math.sin(a))];
-    return `<path d="M${cx} ${cy}L${at(start).join(' ')}A${r} ${r} 0 1 1 ${at(end).join(' ')}Z" fill="#000"/>`;
+    return `<path class="ig-ink-fill" d="M${cx} ${cy}L${at(start).join(' ')}A${r} ${r} 0 1 1 ${at(end).join(' ')}Z" fill="#000"/>`;
   };
   const body=pacman(300,90,90)+pacman(100,90+200*Math.sqrt(3),-30)+pacman(500,90+200*Math.sqrt(3),210);
   return wrap(body,label,'0 -10 600 550');
@@ -136,7 +136,7 @@ function kanizsaTriangle(label) {
 function neckerCube(label) {
   const f=[[90,155],[350,155],[350,415],[90,415]],rear=f.map(([x,y])=>[x+150,y-105]);
   const line=(a,b)=>`<path d="M${a.join(' ')}L${b.join(' ')}"/>`;
-  let body='<g fill="none" stroke="#000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">';
+  let body='<g class="ig-ink-stroke" fill="none" stroke="#000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">';
   body+=`<polygon points="${points(f)}"/><polygon points="${points(rear)}"/>`;
   for(let i=0;i<4;i++)body+=line(f[i],rear[i]);
   body+='</g>';
@@ -154,7 +154,7 @@ function reversibleSteps(label) {
   return wrap(body,label,'45 0 470 475');
 }
 function shadedPolygon(p, pitch=14, width=2, direction=1) {
-  return polygon(p,'#fff')+`<path d="${hatch(p,pitch,direction)}" fill="none" stroke="#000" stroke-width="${width}"/>`;
+  return polygon(p,'#fff','ig-plane')+`<path class="ig-hatch" d="${hatch(p,pitch,direction)}" fill="none" stroke="#000" stroke-width="${width}"/>`;
 }
 function impossibleSquare(label) {
   // Sharp four-bar: the continuous front band changes depth at the inner
@@ -241,22 +241,101 @@ function impossibleJoinery(label) {
   return wrap(body,label,'45 60 535 415');
 }
 
-function blockTriangle(label) {
-  // Nine separate cubes: four vertices along each side, with corners shared.
-  // A 60-degree lattice keeps every cube and every intervening gap regular.
-  const step=100,dy=step/Math.sqrt(3),r=48,q=r/Math.sqrt(3),height=2*q;
-  const apex=[390,80],left=[90,80+3*dy],bottom=[390,80+6*dy];
-  const centres=[];
-  for(const [a,b] of [[apex,left],[left,bottom],[bottom,apex]])
-    for(let i=0;i<3;i++)centres.push([a[0]+(b[0]-a[0])*i/3,a[1]+(b[1]-a[1])*i/3]);
-  let body='';
-  for(const [x,y] of centres){
-    const top=[x,y-q],l=[x-r,y],f=[x,y+q],right=[x+r,y];
-    body+=polygon([top,right,f,l],'#fff');
-    body+=shadedPolygon([l,f,[x,y+q+height],[x-r,y+height]],12,1.8);
-    body+=polygon([f,right,[x+r,y+height],[x,y+q+height]],'#000');
+// The three positive-axis runs close in projection only. In model space
+// their net displacement is (3,3,3), so the last cube cannot meet the first.
+const blockSteps=[[72,24*Math.sqrt(3)],[-72,24*Math.sqrt(3)],[0,-48*Math.sqrt(3)]];
+const addPoint=([x,y],[dx,dy])=>[x+dx,y+dy];
+const sideOf=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+const signedArea=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0];},0)/2;
+function halfPlane(poly,a,b,sign) {
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const u=poly[i],v=poly[(i+1)%poly.length];
+    const du=sign*sideOf(a,b,u),dv=sign*sideOf(a,b,v);
+    const inside=du>=-1e-7,nextInside=dv>=-1e-7;
+    if(inside)out.push(u);
+    if(inside!==nextInside){
+      const t=du/(du-dv);
+      out.push([u[0]+t*(v[0]-u[0]),u[1]+t*(v[1]-u[1])]);
+    }
   }
-  return wrap(body,label,'25 30 450 505');
+  return out;
+}
+function minusConvex(poly,mask){
+  const pieces=[];
+  for(let i=0;i<mask.length&&poly.length;i++){
+    const a=mask[i],b=mask[(i+1)%mask.length];
+    const outside=halfPlane(poly,a,b,-1);
+    if(Math.abs(signedArea(outside))>1e-4)pieces.push(outside);
+    poly=halfPlane(poly,a,b,1);
+  }
+  return pieces;
+}
+function subtractSegment(segment,mask){
+  const [a,b]=segment;
+  let low=0,high=1;
+  for(let i=0;i<mask.length;i++){
+    const u=mask[i],v=mask[(i+1)%mask.length];
+    const s=sideOf(u,v,a), t=sideOf(u,v,b);
+    if(s<-1e-6&&t<-1e-6)return [segment];
+    if(s<-1e-6||t<-1e-6){
+      const hit=s/(s-t);
+      if(s<0)low=Math.max(low,hit);else high=Math.min(high,hit);
+      if(low>=high-1e-7)return [segment];
+    }
+  }
+  const lerp=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  return [...(low>1e-6?[[a,lerp(low)]]:[]),...(high<1-1e-6?[[lerp(high),b]]:[])];
+}
+function blockGeometry() {
+  const cubes=[];
+  let o=[0,0];
+  const [u,v,w]=blockSteps;
+  const neg=p=>p.map(x=>-x);
+  // Camera looks down the (+1,+1,+1) model-space diagonal. Coordinates
+  // are anchored at each cube's nearest vertex; visible edges go away
+  // along the three negative axes. Everything uses unit cube edges.
+  const [a,b,d]=[u,v,w].map(neg);
+  for(const dir of blockSteps)for(let i=0;i<3;i++){
+    const c=o, aa=addPoint(o,a),bb=addPoint(o,b),dd=addPoint(o,d);
+    const ab=addPoint(aa,b),ad=addPoint(aa,d),bd=addPoint(bb,d);
+    const faces=[[c,aa,ab,bb],[c,aa,ad,dd],[c,bb,bd,dd]];
+    const hull=[aa,ab,bb,bd,dd,ad];
+    if(signedArea(hull)<0)hull.reverse();
+    cubes.push({faces,hull});
+    o=addPoint(o,dir);
+  }
+  return {cubes,end:o};
+}
+function blockTriangle(label) {
+  const {cubes}=blockGeometry();
+  let fills='', outlines='', hatching='';
+  for(const [i,cube] of cubes.entries()){
+    // Local overlaps use the same cyclic near/far rule, including across
+    // the last joint. Cut visible fragments without SVG pattern/clip IDs.
+    const masks=[1,2].map(j=>cubes[(i+j)%cubes.length].hull);
+    const edges=new Map();
+    for(const [j,face] of cube.faces.entries()){
+      const pieces=masks.reduce((result,mask)=>result.flatMap(p=>minusConvex(p,mask)),[face]);
+      const fill=j===2?'#000':'#fff', ink=j===1?' class="ig-plane ig-seal"':'';
+      for(const piece of pieces){
+        fills+='<polygon'+ink+' points="'+points(piece)+'" fill="'+fill+'" stroke="'+fill+'" stroke-width="1.1"/>';
+        if(j===1)hatching+='<path class="ig-hatch" d="'+hatch(piece,15)+'"/>';
+      }
+      for(const [k,a] of face.entries()){
+        const b=face[(k+1)%face.length];
+        const key=[a.join(','),b.join(',')].sort().join(';');
+        if(!edges.has(key))edges.set(key,[a,b]);
+      }
+    }
+    for(const e of edges.values()){
+      const visible=masks.reduce((result,mask)=>result.flatMap(l=>subtractSegment(l,mask)),[e]);
+      outlines+=visible.map(([a,b])=>'M'+a.map(n).join(' ')+'L'+b.map(n).join(' ')).join(' ');
+    }
+  }
+  const xs=cubes.flatMap(x=>x.hull.map(p=>p[0])),ys=cubes.flatMap(x=>x.hull.map(p=>p[1]));
+  const loX=Math.min(...xs)-18,loY=Math.min(...ys)-18,hiX=Math.max(...xs)+18,hiY=Math.max(...ys)+18;
+  return wrap(fills+'<g fill="none" stroke="#000" stroke-width="2.2">'+hatching+'</g><path d="'+outlines+'" fill="none" stroke="#000" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>',label,[loX,loY,hiX-loX,hiY-loY].map(n).join(' '));
 }
 
 function impossibleHexnut(label) {
@@ -283,13 +362,16 @@ const renderers={'penrose-triangle':triangle,'impossible-cube':impossibleCube,'i
 function svg(id,label) {return renderers[id](label);}
 function build(check=false){
   if(!catalogue.length||new Set(catalogue.map(x=>x.id)).size!==catalogue.length)throw Error('Empty or duplicate catalogue');
-  for(const entry of catalogue)if(!renderers[entry.id])throw Error('Missing artwork '+entry.id);
+  for(const entry of catalogue){
+    if(!renderers[entry.id])throw Error('Missing artwork '+entry.id);
+    if(!['red','blue','green'].includes(entry.ink))throw Error('Missing curated ink '+entry.id);
+  }
   const write=(file,contents)=>{if(check){if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==contents)throw Error('Generated file out of date: '+file);}else fs.writeFileSync(file,contents);};
   const metadata=[`{% assign artwork_total = '${String(catalogue.length).padStart(2,'0')}' %}`,"{% assign artwork_id = selected_entry.id | default: 'penrose-triangle' %}","{% case artwork_id %}"];
   const art=['{% case artwork_id %}'];
   for(const [index,entry] of catalogue.entries()){
     const condition=index===0?'{% else %}':`{% when '${entry.id}' %}`;
-    const block=[condition,`{% assign artwork_id = '${entry.id}' %}`,`{% assign artwork_number = '${String(index+1).padStart(2,'0')}' %}`,`{% assign artwork_title = '${entry.title}' %}`,`{% assign artwork_note = '${entry.note}' %}`,"{% if language == 'de' %}",`{% assign artwork_title = '${entry.title_de}' %}`,`{% assign artwork_note = '${entry.note_de}' %}`,'{% endif %}'].join('\n');
+    const block=[condition,`{% assign artwork_id = '${entry.id}' %}`,`{% assign artwork_ink = '${entry.ink}' %}`,`{% assign artwork_number = '${String(index+1).padStart(2,'0')}' %}`,`{% assign artwork_title = '${entry.title}' %}`,`{% assign artwork_note = '${entry.note}' %}`,"{% if language == 'de' %}",`{% assign artwork_title = '${entry.title_de}' %}`,`{% assign artwork_note = '${entry.note_de}' %}`,'{% endif %}'].join('\n');
     if(index===0){metadata.fallback=block;art.fallback=condition+'\n'+svg(entry.id,'{{ artwork_title | escape }}');}
     else {metadata.push(block);art.push(condition+'\n'+svg(entry.id,'{{ artwork_title | escape }}'));}
     write(path.join(root,`assets/artwork/${entry.id}.svg`),svg(entry.id,entry.title));
@@ -305,4 +387,4 @@ function build(check=false){
   write(transformPath,transform);
 }
 if(require.main===module)build(process.argv.includes('--check'));
-module.exports={faces,hatch,svg,build,catalogue,cubeContours,cubeRegions};
+module.exports={faces,hatch,svg,build,catalogue,cubeContours,cubeRegions,blockSteps,blockGeometry,minusConvex,signedArea};

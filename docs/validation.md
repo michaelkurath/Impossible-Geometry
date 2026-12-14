@@ -1,4 +1,14 @@
-# Validation — 2026-10-09
+# Validation
+
+## 0.4.0 Frame edition
+
+- `npm run check:art` checks the generated standalone and embedded vectors.
+- `npm test` checks catalogue/transform behavior, valid cube contours, single-ink selection and the new block triangle's projected closure and local overlaps.
+- `npm run render` and `npm run check:previews` cover 1,040 cases: 13 works × 4 layouts × 5 screen profiles (OG, X landscape and portrait, Frame landscape and portrait) × 2 languages × 2 caption modes. The renderer checks that spot ink and the gallery label are scoped to the intended views. Set `PREVIEW_DIR` to keep new output away from the archived screenshots.
+- `FRAME_FINISH=mono` verifies the optional Frame monochrome treatment.
+- The archived screenshots below predate the Frame edition. Current screenshots are attached to CI runs. Browser QA does not reproduce physical Spectra 6 ink or device dithering.
+
+## Earlier 2026-10-09 review
 
 - Ten tests: rendering with missing/null/empty input, normalized German/caption settings, agreement between source and generated SVG, repeated plugin instances without SVG ID collisions, all catalogue entries and translations, fixed selection, daily midnight/DST and hourly rotation, and invalid settings.
 - 624 framework-backed render combinations: 13 artworks × 4 layouts × OG/X landscape/X portrait × EN/DE × captions on/off.

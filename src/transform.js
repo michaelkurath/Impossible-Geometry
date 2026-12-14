@@ -6,7 +6,8 @@ const CATALOGUE = [
     "title_de": "Penrose-Dreieck",
     "note": "Three plausible corners. One impossible loop.",
     "note_de": "Drei plausible Ecken. Eine unmögliche Schleife.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "red"
   },
   {
     "id": "impossible-cube",
@@ -14,7 +15,8 @@ const CATALOGUE = [
     "title_de": "Unmöglicher Würfel",
     "note": "Follow the upright: a rear edge passes in front of the front face.",
     "note_de": "Folge der senkrechten Kante: Hinten wird plötzlich vorne.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "blue"
   },
   {
     "id": "impossible-trident",
@@ -22,7 +24,8 @@ const CATALOGUE = [
     "title_de": "Unmöglicher Dreizack",
     "note": "Three round prongs become two square arms.",
     "note_de": "Drei runde Zinken werden zu zwei eckigen Armen.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "red"
   },
   {
     "id": "reversible-cubes",
@@ -30,7 +33,8 @@ const CATALOGUE = [
     "title_de": "Kippende Würfel",
     "note": "Raised blocks or recessed corners? Let the depth reverse.",
     "note_de": "Würfel oder Vertiefungen? Lass die räumliche Wahrnehmung kippen.",
-    "kind": "depth reversal"
+    "kind": "depth reversal",
+    "ink": "blue"
   },
   {
     "id": "kanizsa-triangle",
@@ -38,7 +42,8 @@ const CATALOGUE = [
     "title_de": "Kanizsa-Dreieck",
     "note": "The bright triangle has no drawn edges. Your eye supplies them.",
     "note_de": "Die helle Dreiecksfläche hat keine gezeichneten Kanten. Das Auge ergänzt sie.",
-    "kind": "illusory contour"
+    "kind": "illusory contour",
+    "ink": "red"
   },
   {
     "id": "necker-cube",
@@ -46,7 +51,8 @@ const CATALOGUE = [
     "title_de": "Necker-Würfel",
     "note": "Which square is in front? The wireframe flips as you look.",
     "note_de": "Welches Quadrat liegt vorne? Das Drahtbild kippt beim Betrachten.",
-    "kind": "depth reversal"
+    "kind": "depth reversal",
+    "ink": "blue"
   },
   {
     "id": "reversible-steps",
@@ -54,7 +60,8 @@ const CATALOGUE = [
     "title_de": "Kippende Stufen",
     "note": "The same edges can rise toward you or recede into the page.",
     "note_de": "Dieselben Kanten können auf dich zu steigen oder in die Fläche zurückfallen.",
-    "kind": "depth reversal"
+    "kind": "depth reversal",
+    "ink": "green"
   },
   {
     "id": "impossible-square",
@@ -62,7 +69,8 @@ const CATALOGUE = [
     "title_de": "Unmögliches Quadrat",
     "note": "Four solid beams change depth as you follow the frame.",
     "note_de": "Vier massive Balken wechseln ihre Tiefe, wenn du dem Rahmen folgst.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "red"
   },
   {
     "id": "impossible-colonnade",
@@ -70,7 +78,8 @@ const CATALOGUE = [
     "title_de": "Unmögliche Kolonnade",
     "note": "A rear pillar passes in front of the upper beam. Follow it down.",
     "note_de": "Eine hintere Säule läuft vor dem oberen Balken. Folge ihr nach unten.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "green"
   },
   {
     "id": "penrose-staircase",
@@ -78,7 +87,8 @@ const CATALOGUE = [
     "title_de": "Penrose-Treppe",
     "note": "Every flight climbs, yet the staircase returns to its beginning.",
     "note_de": "Jeder Treppenlauf steigt an. Trotzdem endet die Treppe an ihrem Anfang.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "blue"
   },
   {
     "id": "impossible-joinery",
@@ -86,15 +96,17 @@ const CATALOGUE = [
     "title_de": "Unmögliche Verbindung",
     "note": "Follow each beam: its joints disagree about which side is nearer.",
     "note_de": "Folge jedem Balken: Seine Verbindungen widersprechen sich in der Tiefe.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "red"
   },
   {
     "id": "block-triangle",
-    "title": "Block Triangle",
-    "title_de": "Würfel-Dreieck",
-    "note": "Nine equal cubes trace a triangle. This pattern is possible in space.",
-    "note_de": "Neun gleiche Würfel zeichnen ein Dreieck. Die Anordnung ist räumlich möglich.",
-    "kind": "geometric pattern"
+    "title": "Impossible Block Triangle",
+    "title_de": "Unmögliches Würfeldreieck",
+    "note": "Each row recedes along a different axis. The last cube still meets the first.",
+    "note_de": "Jede Reihe folgt einer anderen Raumachse. Trotzdem trifft der letzte Würfel den ersten.",
+    "kind": "impossible object",
+    "ink": "blue"
   },
   {
     "id": "impossible-hexnut",
@@ -102,7 +114,8 @@ const CATALOGUE = [
     "title_de": "Unmögliche Sechskantmutter",
     "note": "Follow the bore: the inner wall changes its apparent depth.",
     "note_de": "Folge der Bohrung: Die Innenwand wechselt ihre räumliche Lage.",
-    "kind": "impossible object"
+    "kind": "impossible object",
+    "ink": "green"
   }
 ];
 // END GENERATED CATALOGUE

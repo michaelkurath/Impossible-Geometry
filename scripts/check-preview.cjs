@@ -5,8 +5,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {CATALOGUE}=require('../src/transform');
 const root=path.resolve(__dirname,'..');
-const report=JSON.parse(fs.readFileSync(path.join(root,'previews/render-report.json'),'utf8'));
-const profiles=['og','x','x-portrait'];
+const output=process.env.PREVIEW_DIR?path.resolve(process.env.PREVIEW_DIR):path.join(root,'previews');
+const report=JSON.parse(fs.readFileSync(path.join(output,'render-report.json'),'utf8'));
+const profiles=['og','x','x-portrait','frame','frame-portrait'];
 const layouts=['full','half_horizontal','half_vertical','quadrant'];
 const languages=['en','de'];
 const notes=['yes','no'];
@@ -25,7 +26,7 @@ for(const profile of profiles)for(const layout of layouts)for(const artwork of C
     const name=`${profile}-${layout}-${artwork.id}-${language}-${note}`;
     assert.ok(seen.has(name),`Missing render check: ${name}`);
     if(language==='en'&&note==='no'){
-      const filename=path.join(root,'previews',name+'.png');
+      const filename=path.join(output,name+'.png');
       const bytes=fs.readFileSync(filename);
       assert.ok(bytes.length>500,`Screenshot too small: ${filename}`);
       assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',`Invalid PNG: ${filename}`);
