@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const {select,CATALOGUE,localDay}=require('../src/transform');
 const epoch=new Date('2026-10-08T12:00:00Z');
 const inputFor=fields=>({trmnl:{plugin_settings:{custom_fields_values:fields}}});
-const {build,cubeContours,cubeRegions}=require('../scripts/build-art.cjs');
+const {build,cubeRegions}=require('../scripts/build-art.cjs');
 const shared=fs.readFileSync('src/shared.liquid','utf8');
 for(const input of [undefined,null,{}, {trmnl:{plugin_settings:{custom_fields_values:{language:' DE ',show_explanation:'YES'}}}}]) {
  test(`safe rendering ${JSON.stringify(input)}`,async()=>{
@@ -97,13 +97,17 @@ test('cube contours are simple closed faces with no zero-length edges',()=>{
     // separately by uniqueness of vertices and non-zero edge lengths.
     return v[0]*v[1]<0 && v[2]*v[3]<0;
   };
-  assert.equal(cubeContours(cubeRegions.front[0]).length,2);
-  assert.equal(cubeContours(cubeRegions.top[1]).length,2);
+  // The new cage is built from two pierced rims and four posts. The
+  // hand-traced lobes formerly split into 15 faces are gone: test every
+  // projected quadrilateral, including all eight sides of the rim tops.
   let count=0;
-  for(const kind of ['front','side','top'])for(const raw of cubeRegions[kind]){
-    for(const polygon of cubeContours(raw)){
+  for(const kind of ['front','side','top']){
+    assert.equal(cubeRegions[kind].length,8);
+    for(const polygon of cubeRegions[kind]){
       count++;
-      assert.ok(polygon.length>=3);
+      assert.equal(polygon.length,4);
+      const turns=polygon.map((p,i)=>Math.sign(cross(p,polygon[(i+1)%4],polygon[(i+2)%4])));
+      assert.ok(turns[0] && turns.every(t=>t===turns[0]),'non-convex or collinear face');
       const uniq=new Set(polygon.map(p=>p.join(',')));
       assert.equal(uniq.size,polygon.length,'repeated vertex after normalization');
       for(let i=0;i<polygon.length;i++){
@@ -116,5 +120,5 @@ test('cube contours are simple closed faces with no zero-length edges',()=>{
       }
     }
   }
-  assert.equal(count,15,'unexpected number of split cube surfaces');
+  assert.equal(count,24,'unexpected number of projected cage surfaces');
 });

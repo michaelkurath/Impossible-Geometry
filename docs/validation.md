@@ -1,5 +1,21 @@
 # Validation
 
+## 0.5.0 · all thirteen redrawn
+
+- Run `npm run check:art` and `npm test`. The 25 tests include the previous catalogue, fallback, language, rotation, no-ID and block-contact checks. The contour checks now cover all 24 convex cage quadrilaterals, replacing implementation-specific checks for 15 pieces of the retired tracing.
+- The new construction checks include the tribar’s aperture, post ordering, the six tangent lines on the trident, equal-edge tiles, cuts along the implied contour, reversible point sets, square areas, projected column rows, all 22 equal rises, crossed beam axes and bore tangency. These are geometry tests, not a rating of the perceived illusions.
+- Keep the historical screenshots in `previews/` unchanged when generating a fresh proof locally. The following commands exercise 1,040 layout cases and 260 screenshots, then another 416 cases with Frame colour explicitly disabled, in both orientations:
+
+```sh
+PREVIEW_DIR=.cache/proof npm run render
+PREVIEW_DIR=.cache/proof npm run check:previews
+for device in frame frame-portrait; do
+  FRAME_FINISH=mono DEVICE_PROFILE="$device" NO_SCREENSHOTS=1 PREVIEW_DIR=".cache/mono-$device" npm run render
+done
+```
+
+These are browser checks using LiquidJS, Chromium and TRMNL Framework 3.3.1. Physical-panel contrast and colour reproduction are not verified. No sync or publish step is part of artwork generation.
+
 ## 0.4.0 Frame edition
 
 - `npm run check:art` checks the generated standalone and embedded vectors.
