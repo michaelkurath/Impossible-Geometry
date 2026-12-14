@@ -1,8 +1,8 @@
 # Impossible Geometry
 
-A minimal geometric art plugin for [TRMNL](https://trmnl.com/): thirteen optical constructions in black, white and sparse hatching, with a spot-ink edition for Frame.
+Thirteen optical constructions for [TRMNL](https://trmnl.com/), redrawn in black, white and ruled planes. On Frame, one spot ink replaces the ruling. [View all 13 plates and what to trace in each](docs/artwork.md).
 
-![OG full-screen preview](previews/og-full-penrose-triangle-en-no.png)
+![Impossible Cube: a rear post crosses the near rail](assets/artwork/impossible-cube.svg)
 
 The artwork is embedded SVG. It needs no image hosting, polling API, credentials or saved state. The complete artwork is preserved in Full, Half Horizontal, Half Vertical and Quadrant layouts on OG, X and Frame. Full-screen Frame views use a gallery label beside the artwork in landscape and above it in portrait. Captions default off; English and German are available.
 
@@ -43,8 +43,8 @@ npm run check:previews
 trmnlp serve
 ```
 
-`scripts/build-art.cjs` defines the geometry once and produces the standalone SVGs and generated blocks in `src/shared.liquid`. Edit the generator rather than either output. The catalogue lives in `data/artworks.json`; the build embeds it into the transform. Both triangles follow an exact 60-degree lattice. The block edition uses overlapping face contacts with cyclic depth, not separated cubes. Hatch segments are intersected with the shaded face; no pattern IDs can clash across plugin instances.
+`scripts/plates.cjs` defines the series; `scripts/blocks.cjs` handles the nine-block loop and `scripts/print.cjs` holds the shared drawing primitives. `scripts/build-art.cjs` produces the standalone SVGs and generated blocks in `src/shared.liquid`. Edit the generator rather than either output. The catalogue lives in `data/artworks.json`; the build embeds it into the transform. Both triangles follow an exact 60-degree lattice. The block edition uses overlapping face contacts with cyclic depth, not separated cubes. Hatch segments are intersected with the shaded face; no pattern IDs can clash across plugin instances.
 
 The fallback renderer uses LiquidJS, Chromium and TRMNL Framework 3.3.1. It checks all four layouts on OG, X landscape/portrait and Frame landscape/portrait, in both languages with captions on and off. It validates bounds, label placement, footer overflow and monochrome/colour gating. GitHub Actions renders 1,040 variants on each pull request and uploads previews. This is a browser proof, not verification on a physical e-paper panel.
 
-[Artwork ratings and review](docs/artwork-review.md) · [Artwork and source credit](docs/artwork.md) · [Validation](docs/validation.md) · [SVG](assets/artwork/penrose-triangle.svg)
+[Earlier edition review](docs/artwork-review.md) · [Artwork and source credit](docs/artwork.md) · [Validation](docs/validation.md) · [SVG](assets/artwork/penrose-triangle.svg)
